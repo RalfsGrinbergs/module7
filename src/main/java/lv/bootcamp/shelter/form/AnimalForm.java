@@ -19,6 +19,7 @@ public record AnimalForm(
 
         String breed,
 
+        @NotNull(message = "Age is required")
         @Min(value = 0, message = "Age cannot be negative")
         Integer age,
 
