@@ -9,7 +9,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
@@ -19,15 +18,13 @@ public class AnimalPageController {
     private final AnimalService animalService;
 
     @GetMapping("/")
-    private String index() {
+    public String index() {
         return "index";
     }
 
     @GetMapping("/animals")
     public String listAnimals(Model model) {
         model.addAttribute("animals", animalService.findAll());
-        model.addAttribute("animalForm", new AnimalForm(null, null, null, null, null, null
-                ));
         return "animals";
     }
 
@@ -39,10 +36,9 @@ public class AnimalPageController {
     }
 
     @PostMapping("/animals")
-    public String createAnimal(@Valid AnimalForm form, BindingResult result, Model model) {
+    public String createAnimal(@Valid AnimalForm form, BindingResult result) {
         if(result.hasErrors()) {
-            model.addAttribute("animals", animalService.findAll());
-            return "animals";
+            return "animals-new";
         }
         animalService.createFromForm(form);
         return "redirect:/animals";

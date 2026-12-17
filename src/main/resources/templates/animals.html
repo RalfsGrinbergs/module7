@@ -12,7 +12,6 @@
     h2 { margin-top: 2rem; }
     ul { list-style: none; padding: 0; }
     li { border: 1px solid #ddd; border-radius: 6px; padding: 1rem; margin-bottom: 1rem; display: flex; gap: 1rem; align-items: flex-start; }
-    li img { width: 120px; height: 80px; object-fit: cover; border-radius: 4px; }
     .info { flex: 1; }
     .status-available { color: green; font-weight: bold; }
     .status-adopted   { color: #999;  font-weight: bold; }
@@ -37,7 +36,8 @@
       <ul>
         <li th:each="animal : ${animals}">
           <img th:src="${animal.imageUrl()}"
-               th:alt="${animal.name()}">
+               th:alt="${animal.name()}"
+          width="300" height="200" style="object-fit: cover">
           <div class="info">
             <strong th:text="${animal.name()}"></strong>
             <span th:text="${animal.type()}"></span>
@@ -49,38 +49,6 @@
           </div>
         </li>
       </ul>
-    </section>
-
-    <section aria-label="Add new animal">
-      <h2>Add a new animal</h2>
-      <form th:action="@{/animals}" th:object="${animalForm}" method="post">
-        <label for="name">Name</label>
-        <input id="name" th:field="*{name}" type="text" placeholder="e.g. Milo">
-        <div class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
-        <label for="type">Type</label>
-        <select id="type" th:field="*{type}">
-          <option value="">— choose —</option>
-          <option value="CAT">Cat</option>
-          <option value="DOG">Dog</option>
-          <option value="OTHER">Other</option>
-        </select>
-
-        <label for="breed">Breed</label>
-        <input id="breed" th:field="*{breed}" type="text" placeholder="e.g. Siamese">
-
-        <label for="age">Age (years)</label>
-        <input id="age" th:field="*{age}" type="number" min="0" placeholder="e.g. 3">
-
-        <label for="description">Description</label>
-        <textarea id="description" th:field="*{description}" rows="3"
-                  placeholder="A short description of the animal's personality"></textarea>
-
-         <label for="imageUrl">Image filename</label>
-         <input id="imageUrl" th:field="*{imageUrl}" type="text"
-           placeholder="luna.jpg">
-
-        <button type="submit">Add animal</button>
-      </form>
     </section>
   </main>
 </body>
