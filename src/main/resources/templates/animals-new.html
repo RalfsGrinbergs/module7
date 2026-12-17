@@ -43,13 +43,14 @@
         <option value="DOG">Dog</option>
         <option value="OTHER">Other</option>
       </select>
+      <div class="text-danger" th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></div>
 
       <label for="breed">Breed</label>
       <input id="breed" th:field="*{breed}" type="text" placeholder="e.g. Siamese">
 
       <label for="age">Age (years)</label>
       <input id="age" th:field="*{age}" type="number" min="0" placeholder="e.g. 3">
-
+      <div class="text-danger" th:if="${#fields.hasErrors('age')}" th:errors="*{age}"></div>
       <label for="description">Description</label>
       <textarea id="description" th:field="*{description}" rows="3"
                 placeholder="A short description of the animal's personality"></textarea>
